@@ -1,0 +1,49 @@
+@prefix dnswf: <https://w3id.org/dnswf/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Alignment of DnS Workflows (and of the DUL terms its pattern uses) to P-Plan, checked against
+# http://purl.org/net/p-plan (https://vocab.linkeddata.es/p-plan/p-plan.owl) on 2026-11-30.
+#
+# The mappings are SKOS mapping relations, not OWL axioms: P-Plan is built on PROV-O, DnS Workflows on DUL, and
+# subsumptions across the two would commit DUL roles and tasks to being PROV entities. The differences that keep
+# the mappings from being exact:
+#   - a P-Plan step and its variables belong to one plan (p-plan:isStepOfPlan, p-plan:isVariableOfPlan), while a
+#     dnswf:Operation is a task that is not specific to a plan, organised by specialisation;
+#   - P-Plan links a variable to a step only as input or output (p-plan:isOutputVarOf is functional); DnS
+#     Workflows also has generic information roles, neither inputs nor outputs (dnswf:InformationRole defined by an
+#     operation through dul:definesRole), and output roles that more than one task can have;
+#   - P-Plan has no expected type for a variable (dnswf:hasExpectedType);
+#   - P-Plan links an entity directly to the variable it corresponds to (p-plan:correspondsToVariable); DnS
+#     Workflows reifies the assignment (dnswf:ObjectRoleAssignment), within a workflow execution.
+
+<https://w3id.org/dnswf/pplan-alignment> a owl:Ontology ;
+    rdfs:label "Alignment of DnS Workflows to P-Plan"@en ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:references <https://w3id.org/dnswf>, <http://purl.org/net/p-plan> .
+
+# The pattern, on DUL
+dul:Workflow skos:closeMatch p-plan:Plan .
+dul:Task skos:closeMatch p-plan:Step .
+dul:WorkflowExecution skos:closeMatch p-plan:Bundle .
+dul:Action skos:closeMatch p-plan:Activity .
+
+# DnS Workflows
+dnswf:Operation skos:relatedMatch p-plan:Step ;
+    rdfs:comment "An operation is the type of a step that no plan owns; a P-Plan step that executes it is a dul:Task of a workflow that dnswf:Operation generalises."@en .
+dnswf:WorkflowRole skos:closeMatch p-plan:Variable .
+dnswf:InputInformationRole skos:relatedMatch p-plan:Variable .
+dnswf:OutputInformationRole skos:relatedMatch p-plan:Variable .
+dnswf:hasInputRole skos:closeMatch p-plan:hasInputVar .
+dnswf:isInputRoleOf skos:closeMatch p-plan:isInputVarOf .
+dnswf:hasOutputRole skos:closeMatch p-plan:hasOutputVar .
+dnswf:isOutputRoleOf skos:closeMatch p-plan:isOutputVarOf .
+dnswf:hasAssignedRole skos:relatedMatch p-plan:correspondsToVariable .
+dnswf:hasOutput skos:closeMatch prov:generated .

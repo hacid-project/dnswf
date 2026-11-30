@@ -1,0 +1,18 @@
+old	new	kind
+https://w3id.org/hacid/onto/top-level/InformationRole	https://w3id.org/dnswf/InformationRole	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/InputInformationRole	https://w3id.org/dnswf/InputInformationRole	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/ObjectRoleAssignment	https://w3id.org/dnswf/ObjectRoleAssignment	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/Operation	https://w3id.org/dnswf/Operation	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/OutputInformationRole	https://w3id.org/dnswf/OutputInformationRole	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/WorkflowRole	https://w3id.org/dnswf/WorkflowRole	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/hasAssignedRole	https://w3id.org/dnswf/hasAssignedRole	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/hasAssigneeObject	https://w3id.org/dnswf/hasAssigneeObject	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/hasExpectedType	https://w3id.org/dnswf/hasExpectedType	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/hasInputRole	https://w3id.org/dnswf/hasInputRole	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/hasOutput	https://w3id.org/dnswf/hasOutput	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/hasOutputRole	https://w3id.org/dnswf/hasOutputRole	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/isAssignedRoleIn	https://w3id.org/dnswf/isAssignedRoleIn	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/isAssigneeObjectIn	https://w3id.org/dnswf/isAssigneeObjectIn	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/isExpectedTypeOf	https://w3id.org/dnswf/isExpectedTypeOf	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/isInputRoleOf	https://w3id.org/dnswf/isInputRoleOf	moved to DnS Workflows
+https://w3id.org/hacid/onto/top-level/isOutputRoleOf	https://w3id.org/dnswf/isOutputRoleOf	moved to DnS Workflows

@@ -1,0 +1,198 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dnswf: <https://w3id.org/dnswf/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:created a owl:AnnotationProperty .
+
+dcterms:creator a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+dcterms:modified a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+
+prov:wasDerivedFrom a owl:AnnotationProperty .
+
+dnswf:InputInformationRole a owl:Class ;
+    rdfs:label "Input information role"@en ;
+    rdfs:comment "A role that classifies information and corresponds to a process input in a particular context."@en ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:subClassOf dnswf:InformationRole ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/InputInformationRole> .
+
+dnswf:Operation a owl:Class ;
+    rdfs:label "Operation"@en ;
+    rdfs:comment "A task that is not specific to a plan, i.e. it is self described."@en ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:subClassOf dul:Description,
+        dul:Task ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/Operation> .
+
+dnswf:OutputInformationRole a owl:Class ;
+    rdfs:label "Output information role"@en ;
+    rdfs:comment "A role that classifies information and corresponds to a process output in a particular context."@en ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:subClassOf dnswf:InformationRole ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/OutputInformationRole> .
+
+dnswf:WorkflowRole a owl:Class ;
+    rdfs:label "Workflow role"@en ;
+    rdfs:comment "A role of a workflow, also a property with WorkflowExecution as domain, to enable the concise representation of objects assigned to the role."@en,
+        "Constraints not expressible in OWL 2 DL (stated here, not axiomatised): every workflow role is also a property (an instance of rdf:Property) whose rdfs:domain is WorkflowExecution, so that the assignment of an object to the role in a workflow execution can be stated as the triple (execution, role, object). To use a role in this way, declare its IRI also as an owl:ObjectProperty with rdfs:domain WorkflowExecution (OWL 2 punning)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:subClassOf dul:Role ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/WorkflowRole> .
+
+dnswf:hasAssignedRole a owl:ObjectProperty ;
+    rdfs:label "has assigned role"@en ;
+    rdfs:comment "Associates the assignment with the assigned role."@en ;
+    rdfs:domain dnswf:ObjectRoleAssignment ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:range dul:Role ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf dnswf:isAssignedRoleIn ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasAssignedRole> .
+
+dnswf:hasAssigneeObject a owl:ObjectProperty ;
+    rdfs:label "has assignee object"@en ;
+    rdfs:comment "Associates the assignment with the object to which the corresponding role is assigned."@en ;
+    rdfs:domain dnswf:ObjectRoleAssignment ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:range dul:Object ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf dnswf:isAssigneeObjectIn ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasAssigneeObject> .
+
+dnswf:hasExpectedType a owl:ObjectProperty ;
+    rdfs:label "has expected type"@en ;
+    rdfs:comment "A relation between information roles and their expected types, expressed RDFS/OWL classes."@en,
+        "Constraint not expressible in OWL 2 DL (stated here, not axiomatised): the object of this property is a class (an instance of rdfs:Class, typically an owl:Class used as an individual through OWL 2 punning)."@en ;
+    rdfs:domain dnswf:InformationRole ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf dnswf:isExpectedTypeOf ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasExpectedType> .
+
+dnswf:hasInputRole a owl:ObjectProperty ;
+    rdfs:label "has input role"@en ;
+    rdfs:comment "Associates a task with roles that are expected to be fulfilled by objects consumed by any action executing the task."@en ;
+    rdfs:domain dul:Task ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:range dul:Role ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf dnswf:isInputRoleOf ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasInputRole> .
+
+dnswf:hasOutput a owl:ObjectProperty ;
+    rdfs:label "has output"@en ;
+    rdfs:comment "Associates an action with a produced object. The object typically fulfills one the output roles of the executed task."@en ;
+    rdfs:domain dul:Action ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:range dul:Object ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasOutput> .
+
+dnswf:hasOutputRole a owl:ObjectProperty ;
+    rdfs:label "has output role"@en ;
+    rdfs:comment "Associates a task with roles that are expected to be fulfilled by objects produced by any action executing the task."@en ;
+    rdfs:domain dul:Task ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:range dul:Role ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf dnswf:isOutputRoleOf ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasOutputRole> .
+
+dnswf:isAssignedRoleIn a owl:ObjectProperty ;
+    rdfs:label "is assigned role in"@en ;
+    rdfs:comment "Associates a role with an assignment of that role."@en ;
+    rdfs:domain dul:Role ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:range dnswf:ObjectRoleAssignment ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isAssignedRoleIn> .
+
+dnswf:isAssigneeObjectIn a owl:ObjectProperty ;
+    rdfs:label "is assignee object in"@en ;
+    rdfs:comment "Associates an object with an assignment of some role to such object."@en ;
+    rdfs:domain dul:Object ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:range dnswf:ObjectRoleAssignment ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isAssigneeObjectIn> .
+
+dnswf:isExpectedTypeOf a owl:ObjectProperty ;
+    rdfs:label "is expected type of"@en ;
+    rdfs:comment "A relation between classes and information roles for which they formalise their expected types."@en,
+        "Constraint not expressible in OWL 2 DL (stated here, not axiomatised): the subject of this property is a class (an instance of rdfs:Class, typically an owl:Class used as an individual through OWL 2 punning)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:range dnswf:InformationRole ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isExpectedTypeOf> .
+
+dnswf:isInputRoleOf a owl:ObjectProperty ;
+    rdfs:label "is input role of"@en ;
+    rdfs:comment "Inverse property of hasInputRole."@en ;
+    rdfs:domain dul:Role ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:range dul:Task ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isInputRoleOf> .
+
+dnswf:isOutputRoleOf a owl:ObjectProperty ;
+    rdfs:label "is output role of"@en ;
+    rdfs:comment "Inverse property of hasOutputRole."@en ;
+    rdfs:domain dul:Role ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:range dul:Task ;
+    rdfs:subPropertyOf dul:associatedWith ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isOutputRoleOf> .
+
+dnswf:InformationRole a owl:Class ;
+    rdfs:label "Information role"@en ;
+    rdfs:comment "A role that classifies information."@en ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:subClassOf dul:Role ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/InformationRole> .
+
+dnswf:ObjectRoleAssignment a owl:Class ;
+    rdfs:label "Object role assignement"@en ;
+    rdfs:comment "The assignement of an object to a role contextualized to a specific situation."@en ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:subClassOf dul:Situation ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/ObjectRoleAssignment> .
+
+<https://w3id.org/dnswf> a owl:Ontology ;
+    rdfs:label "DnS Workflows"@en ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:creator <https://orcid.org/0000-0002-5074-2112>,
+        <https://orcid.org/0000-0003-2928-9496>,
+        <https://orcid.org/0009-0006-9437-0249> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-30"^^xsd:date ;
+    dcterms:title "DnS Workflows"@en ;
+    vann:preferredNamespacePrefix "dnswf" ;
+    vann:preferredNamespaceUri "https://w3id.org/dnswf/" ;
+    rdfs:comment """A pattern for workflows, their tasks and the flow of information between them, based on DOLCE+DnS Ultralite (DUL) and its Descriptions and Situations (DnS) pattern.
+
+A dul:Workflow is a plan that defines tasks (dul:Task, dul:definesTask) and roles. While a task can be local to the workflow that defines it, a dnswf:Operation is a task that is not specific to a plan: it is self-described, and it represents a general type of action to be carried out (e.g., the identification of the climate extreme indices relevant to a case). Operations can be organised by specialisation (dul:isSpecializedBy).
+
+The expected inputs and outputs of a task are roles (dnswf:hasInputRole, dnswf:hasOutputRole). For information they are input and output information roles (dnswf:InputInformationRole, dnswf:OutputInformationRole), each with the type of information it expects (dnswf:hasExpectedType), an RDFS or OWL class or datatype. An operation can also define generic information roles (dnswf:InformationRole, dul:definesRole) when it is not known whether the information is an input or an output.
+
+A workflow defines roles of its own (dnswf:WorkflowRole), the inputs and outputs of the workflow as a whole, which connect its tasks so that the output of a task can be the input of another. The actual data are associated with an execution of the workflow (dul:WorkflowExecution) by assigning each of them to a role (dnswf:ObjectRoleAssignment, dnswf:hasAssignedRole, dnswf:hasAssigneeObject). An action produces objects (dnswf:hasOutput). Control structures, such as conditions and loops, are out of scope.
+
+The pattern comes from the top-level ontology of the HACID project (https://w3id.org/hacid/onto/top-level), where its terms were first defined; there, the other terms it uses replicate DUL terms. The module dnswf-pplan-alignment.ttl relates it to P-Plan (http://purl.org/net/p-plan#)."""@en ;
+    owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
+    owl:versionIRI <https://w3id.org/dnswf/1.0/> ;
+    owl:versionInfo "1.0" ;
+    prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/1.0/> .
+
