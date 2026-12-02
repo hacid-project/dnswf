@@ -10,13 +10,13 @@
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
      xmlns:terms="http://purl.org/dc/terms/">
     <owl:Ontology rdf:about="https://w3id.org/dnswf">
-        <owl:versionIRI rdf:resource="https://w3id.org/dnswf/1.0.1/"/>
-        <owl:priorVersion rdf:resource="https://w3id.org/dnswf/1.0/"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/dnswf/1.0.2/"/>
+        <owl:priorVersion rdf:resource="https://w3id.org/dnswf/1.0.1/"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/1.0/"/>
         <vann:preferredNamespacePrefix>dnswf</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://w3id.org/dnswf/</vann:preferredNamespaceUri>
-        <owl:versionInfo>1.0.1</owl:versionInfo>
+        <owl:versionInfo>1.0.2</owl:versionInfo>
         <terms:creator rdf:resource="https://orcid.org/0000-0002-5074-2112"/>
         <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-30</terms:created>
@@ -167,6 +167,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
         <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasOutput"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
+        <owl:inverseOf rdf:resource="https://w3id.org/dnswf/isOutputOf"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Action"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Object"/>
         <rdfs:comment xml:lang="en">Associates an action with a produced object. The object typically fulfills one the output roles of the executed task.</rdfs:comment>
@@ -242,6 +243,19 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
         <rdfs:comment xml:lang="en">Inverse property of hasInputRole.</rdfs:comment>
         <rdfs:label xml:lang="en">is input role of</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/dnswf/isOutputOf -->
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/dnswf/isOutputOf">
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
+        <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
+        <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Object"/>
+        <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Action"/>
+        <rdfs:comment xml:lang="en">Inverse property of hasOutput.</rdfs:comment>
+        <rdfs:label xml:lang="en">is output of</rdfs:label>
     </owl:ObjectProperty>
     
 

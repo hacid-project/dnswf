@@ -100,6 +100,7 @@ dnswf:hasOutput a owl:ObjectProperty ;
     rdfs:isDefinedBy <https://w3id.org/dnswf> ;
     rdfs:range dul:Object ;
     rdfs:subPropertyOf dul:associatedWith ;
+    owl:inverseOf dnswf:isOutputOf ;
     prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/hasOutput> .
 
 dnswf:hasOutputRole a owl:ObjectProperty ;
@@ -148,6 +149,14 @@ dnswf:isInputRoleOf a owl:ObjectProperty ;
     rdfs:subPropertyOf dul:associatedWith ;
     prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/isInputRoleOf> .
 
+dnswf:isOutputOf a owl:ObjectProperty ;
+    rdfs:label "is output of"@en ;
+    rdfs:comment "Inverse property of hasOutput."@en ;
+    rdfs:domain dul:Object ;
+    rdfs:isDefinedBy <https://w3id.org/dnswf> ;
+    rdfs:range dul:Action ;
+    rdfs:subPropertyOf dul:associatedWith .
+
 dnswf:isOutputRoleOf a owl:ObjectProperty ;
     rdfs:label "is output role of"@en ;
     rdfs:comment "Inverse property of hasOutputRole."@en ;
@@ -190,8 +199,8 @@ A workflow defines roles of its own (dnswf:WorkflowRole), the inputs and outputs
 
 The pattern comes from the top-level ontology of the HACID project (https://w3id.org/hacid/onto/top-level), where its terms were first defined; there, the other terms it uses replicate DUL terms. The module dnswf-pplan-alignment.ttl relates it to P-Plan (http://purl.org/net/p-plan#)."""@en ;
     owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
-    owl:priorVersion <https://w3id.org/dnswf/1.0/> ;
-    owl:versionIRI <https://w3id.org/dnswf/1.0.1/> ;
-    owl:versionInfo "1.0.1" ;
+    owl:priorVersion <https://w3id.org/dnswf/1.0.1/> ;
+    owl:versionIRI <https://w3id.org/dnswf/1.0.2/> ;
+    owl:versionInfo "1.0.2" ;
     prov:wasDerivedFrom <https://w3id.org/hacid/onto/top-level/1.0/> .
 
