@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: >-
+  If you use this ontology, please cite it with these metadata. The version
+  DOIs of the releases are on Zenodo, under the concept DOI given here.
+type: software
+title: "DnS Workflows"
+abstract: >-
+  An OWL pattern for workflows, their tasks and the flow of information
+  between them, based on DOLCE+DnS Ultralite (DUL) and its Descriptions and
+  Situations pattern: operations (tasks not specific to a plan), input,
+  output and information roles with the type of information they expect,
+  workflow roles, and the assignment of objects to roles in an execution.
+  Its terms were first defined in the top-level ontology of the HACID project
+  (https://w3id.org/hacid/onto/top-level). It is used by the Climate Change
+  Knowledge Graph for the operations of climate services.
+authors:
+  - given-names: Miguel
+    family-names: Ceriani
+    affiliation: >-
+      Institute of Cognitive Sciences and Technologies, National Research
+      Council of Italy (CNR-ISTC)
+    orcid: https://orcid.org/0000-0002-5074-2112
+version: "1.0"
+doi: 10.5281/zenodo.24715733
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24715733
+    description: Concept DOI (all the versions)
+  - type: doi
+    value: 10.5281/zenodo.24715734
+    description: Version 1.0
+  - type: url
+    value: https://w3id.org/dnswf
+    description: Ontology IRI
+license: CC-BY-4.0
+repository-code: https://github.com/hacid-project/dnswf
+url: https://w3id.org/dnswf
+keywords:
+  - ontology
+  - OWL
+  - workflows
+  - ontology design patterns
+  - information roles
+  - DOLCE+DnS Ultralite
+  - Descriptions and Situations
+date-released: '2026-12-01'

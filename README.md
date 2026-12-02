@@ -24,6 +24,7 @@ and their information roles.
 | Imports | DUL 3.34 |
 | Creators | Andrea Giovanni Nuzzolese ([0000-0003-2928-9496](https://orcid.org/0000-0003-2928-9496)), Alessandro Russo ([0009-0006-9437-0249](https://orcid.org/0009-0006-9437-0249)), Miguel Ceriani ([0000-0002-5074-2112](https://orcid.org/0000-0002-5074-2112)) (the creators of the HACID top-level) |
 | Licence | [CC BY 4.0](LICENSE) |
+| Citation | [`CITATION.cff`](CITATION.cff); all versions: [10.5281/zenodo.24715733](https://doi.org/10.5281/zenodo.24715733) |
 
 > **Status (2026-11-30): prepared, not yet published.** The IRIs above resolve only once the w3id.org pull request
 > for `/dnswf/` is merged and this repository is public.
