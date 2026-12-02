@@ -11,7 +11,7 @@ Situations pattern. It adds to DUL's `Workflow`, `Task` and `WorkflowExecution`:
   they expect (`dnswf:hasExpectedType`, an RDFS or OWL class or datatype);
 - **workflow roles** (`dnswf:WorkflowRole`), the inputs and outputs of a workflow as a whole, and the assignment of
   objects to roles in an execution (`dnswf:ObjectRoleAssignment`, `dnswf:hasAssignedRole`,
-  `dnswf:hasAssigneeObject`); the outputs of actions (`dnswf:hasOutput`).
+  `dnswf:hasAssigneeObject`); the outputs of actions (`dnswf:hasOutput`, inverse `dnswf:isOutputOf`).
 
 The [Climate Change Knowledge Graph](https://w3id.org/climate-change-kg) uses it for the operations of climate services
 and their information roles.
@@ -20,14 +20,14 @@ and their information roles.
 |:--|:--|
 | Ontology IRI | `https://w3id.org/dnswf` |
 | Namespace and prefix | `https://w3id.org/dnswf/`, `dnswf:` |
-| Version | 1.0.1 (`https://w3id.org/dnswf/1.0.1/`) |
+| Version | 1.0.2 (`https://w3id.org/dnswf/1.0.2/`) |
 | Imports | DUL 3.34 |
 | Creator | Miguel Ceriani ([0000-0002-5074-2112](https://orcid.org/0000-0002-5074-2112)) |
 | Licence | [CC BY 4.0](LICENSE) |
 | Citation | [`CITATION.cff`](CITATION.cff); all versions: [10.5281/zenodo.24715733](https://doi.org/10.5281/zenodo.24715733) |
 
 > **Status (2026-12-02): released, IRIs pending.** Version 1.0.1 is released and archived on
-> Zenodo; the IRIs above resolve once the w3id.org pull request for `/dnswf/` is merged.
+> Zenodo, and 1.0.2 is prepared (see [Changes in 1.0.2](#changes-in-102)); the IRIs above resolve once the w3id.org pull request for `/dnswf/` is merged.
 
 ## History
 
@@ -45,6 +45,18 @@ without loss: its steps and variables belong to one plan, it links a variable to
 (and an output variable to one step only), it has no expected type, and it links an entity directly to its variable
 rather than through an assignment within an execution. [`dnswf-pplan-alignment.ttl`](dnswf-pplan-alignment.ttl)
 relates the two with SKOS mapping relations.
+
+## Changes in 1.0.2
+
+A patch version, after a check with [OOPS!](https://oops.linkeddata.es/) (2026-12-02), which found no critical pitfall.
+
+- **Inverse of `dnswf:hasOutput`**, the only object property that had none: `dnswf:isOutputOf` (⊑ `dul:associatedWith`,
+  domain `dul:Object`, range `dul:Action`). The alignment to P-Plan maps it to `prov:wasGeneratedBy`, as `dnswf:hasOutput`
+  is mapped to `prov:generated`.
+
+Left as they are, after review: the missing range of `dnswf:hasExpectedType` (an expected type is a class or a datatype,
+which cannot be the range of a property in OWL 2 DL), and the equivalence that OOPS! suggests between `dnswf:Operation`
+and `dul:Process` (a false positive, due to similar names: an operation is a task, not an event).
 
 ## Files
 

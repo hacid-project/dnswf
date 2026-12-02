@@ -20,7 +20,7 @@ authors:
       Institute of Cognitive Sciences and Technologies, National Research
       Council of Italy (CNR-ISTC)
     orcid: https://orcid.org/0000-0002-5074-2112
-version: "1.0.1"
+version: "1.0.2"
 doi: 10.5281/zenodo.24715733
 identifiers:
   - type: doi

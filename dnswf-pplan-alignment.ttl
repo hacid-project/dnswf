@@ -47,3 +47,4 @@ dnswf:hasOutputRole skos:closeMatch p-plan:hasOutputVar .
 dnswf:isOutputRoleOf skos:closeMatch p-plan:isOutputVarOf .
 dnswf:hasAssignedRole skos:relatedMatch p-plan:correspondsToVariable .
 dnswf:hasOutput skos:closeMatch prov:generated .
+dnswf:isOutputOf skos:closeMatch prov:wasGeneratedBy .
