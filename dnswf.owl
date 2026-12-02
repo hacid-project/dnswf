@@ -10,18 +10,17 @@
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
      xmlns:terms="http://purl.org/dc/terms/">
     <owl:Ontology rdf:about="https://w3id.org/dnswf">
-        <owl:versionIRI rdf:resource="https://w3id.org/dnswf/1.0/"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/dnswf/1.0.1/"/>
+        <owl:priorVersion rdf:resource="https://w3id.org/dnswf/1.0/"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
         <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/1.0/"/>
         <vann:preferredNamespacePrefix>dnswf</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://w3id.org/dnswf/</vann:preferredNamespaceUri>
-        <owl:versionInfo>1.0</owl:versionInfo>
-        <terms:creator rdf:resource="https://orcid.org/0000-0003-2928-9496"/>
-        <terms:creator rdf:resource="https://orcid.org/0009-0006-9437-0249"/>
+        <owl:versionInfo>1.0.1</owl:versionInfo>
         <terms:creator rdf:resource="https://orcid.org/0000-0002-5074-2112"/>
         <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-30</terms:created>
-        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-30</terms:modified>
+        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-02</terms:modified>
         <terms:title xml:lang="en">DnS Workflows</terms:title>
         <rdfs:comment xml:lang="en">A pattern for workflows, their tasks and the flow of information between them, based on DOLCE+DnS Ultralite (DUL) and its Descriptions and Situations (DnS) pattern.
 

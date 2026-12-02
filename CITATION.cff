@@ -20,15 +20,12 @@ authors:
       Institute of Cognitive Sciences and Technologies, National Research
       Council of Italy (CNR-ISTC)
     orcid: https://orcid.org/0000-0002-5074-2112
-version: "1.0"
+version: "1.0.1"
 doi: 10.5281/zenodo.24715733
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24715733
     description: Concept DOI (all the versions)
-  - type: doi
-    value: 10.5281/zenodo.24715734
-    description: Version 1.0
   - type: url
     value: https://w3id.org/dnswf
     description: Ontology IRI
@@ -43,4 +40,4 @@ keywords:
   - information roles
   - DOLCE+DnS Ultralite
   - Descriptions and Situations
-date-released: '2026-12-01'
+date-released: '2026-12-02'

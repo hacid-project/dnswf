@@ -20,13 +20,13 @@ and their information roles.
 |:--|:--|
 | Ontology IRI | `https://w3id.org/dnswf` |
 | Namespace and prefix | `https://w3id.org/dnswf/`, `dnswf:` |
-| Version | 1.0 (`https://w3id.org/dnswf/1.0/`) |
+| Version | 1.0.1 (`https://w3id.org/dnswf/1.0.1/`) |
 | Imports | DUL 3.34 |
-| Creators | Andrea Giovanni Nuzzolese ([0000-0003-2928-9496](https://orcid.org/0000-0003-2928-9496)), Alessandro Russo ([0009-0006-9437-0249](https://orcid.org/0009-0006-9437-0249)), Miguel Ceriani ([0000-0002-5074-2112](https://orcid.org/0000-0002-5074-2112)) (the creators of the HACID top-level) |
+| Creator | Miguel Ceriani ([0000-0002-5074-2112](https://orcid.org/0000-0002-5074-2112)) |
 | Licence | [CC BY 4.0](LICENSE) |
 | Citation | [`CITATION.cff`](CITATION.cff); all versions: [10.5281/zenodo.24715733](https://doi.org/10.5281/zenodo.24715733) |
 
-> **Status (2026-12-02): released, IRIs pending.** Version 1.0 is released and archived on
+> **Status (2026-12-02): released, IRIs pending.** Version 1.0.1 is released and archived on
 > Zenodo; the IRIs above resolve once the w3id.org pull request for `/dnswf/` is merged.
 
 ## History
