@@ -26,8 +26,8 @@ and their information roles.
 | Licence | [CC BY 4.0](LICENSE) |
 | Citation | [`CITATION.cff`](CITATION.cff); all versions: [10.5281/zenodo.24715733](https://doi.org/10.5281/zenodo.24715733) |
 
-> **Status (2026-11-30): prepared, not yet published.** The IRIs above resolve only once the w3id.org pull request
-> for `/dnswf/` is merged and this repository is public.
+> **Status (2026-12-02): released, IRIs pending.** Version 1.0 is released and archived on
+> Zenodo; the IRIs above resolve once the w3id.org pull request for `/dnswf/` is merged.
 
 ## History
 
