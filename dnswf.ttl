@@ -95,7 +95,7 @@ dnswf:hasInputRole a owl:ObjectProperty ;
 dnswf:hasOutput a owl:ObjectProperty ;
     rdfs:label "has output"@en ;
     dcterms:replaces <https://w3id.org/hacid/onto/top-level/hasOutput> ;
-    rdfs:comment "Associates an action with a produced object. The object typically fulfills one the output roles of the executed task."@en ;
+    rdfs:comment "Associates an action with a produced object. The object typically fulfills one of the output roles of the executed task."@en ;
     rdfs:domain dul:Action ;
     rdfs:isDefinedBy <https://w3id.org/dnswf> ;
     rdfs:range dul:Object ;
@@ -173,9 +173,9 @@ dnswf:InformationRole a owl:Class ;
     rdfs:subClassOf dul:Role .
 
 dnswf:ObjectRoleAssignment a owl:Class ;
-    rdfs:label "Object role assignement"@en ;
+    rdfs:label "Object role assignment"@en ;
     dcterms:replaces <https://w3id.org/hacid/onto/top-level/ObjectRoleAssignment> ;
-    rdfs:comment "The assignement of an object to a role contextualized to a specific situation."@en ;
+    rdfs:comment "The assignment of an object to a role contextualized to a specific situation."@en ;
     rdfs:isDefinedBy <https://w3id.org/dnswf> ;
     rdfs:subClassOf dul:Situation .
 
@@ -184,7 +184,7 @@ dnswf:ObjectRoleAssignment a owl:Class ;
     dcterms:created "2026-11-30"^^xsd:date ;
     dcterms:creator <https://orcid.org/0000-0002-5074-2112> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:modified "2026-12-16"^^xsd:date ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
     dcterms:replaces <https://w3id.org/hacid/onto/top-level/1.0/> ;
     dcterms:title "DnS Workflows"@en ;
     vann:preferredNamespacePrefix "dnswf" ;
@@ -197,9 +197,9 @@ The expected inputs and outputs of a task are roles (dnswf:hasInputRole, dnswf:h
 
 A workflow defines roles of its own (dnswf:WorkflowRole), the inputs and outputs of the workflow as a whole, which connect its tasks so that the output of a task can be the input of another. The actual data are associated with an execution of the workflow (dul:WorkflowExecution) by assigning each of them to a role (dnswf:ObjectRoleAssignment, dnswf:hasAssignedRole, dnswf:hasAssigneeObject). An action produces objects (dnswf:hasOutput). Control structures, such as conditions and loops, are out of scope.
 
-The pattern comes from the top-level ontology of the HACID project (https://w3id.org/hacid/onto/top-level), where its terms were first defined; there, the other terms it uses replicate DUL terms. The module dnswf-pplan-alignment.ttl relates it to P-Plan (http://purl.org/net/p-plan#)."""@en ;
+The pattern comes from the top-level ontology of the HACID project (https://w3id.org/hacid/onto/top-level), where its terms were first defined; there, the other terms it uses replicate DUL terms. The alignment module (https://w3id.org/dnswf/alignments) relates it, and the DUL terms of its pattern, to P-Plan (http://purl.org/net/p-plan)."""@en ;
     owl:imports <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl> ;
     owl:priorVersion <https://w3id.org/dnswf/1.0.2/> ;
-    owl:versionIRI <https://w3id.org/dnswf/1.0.3/> ;
-    owl:versionInfo "1.0.3" .
+    owl:versionIRI <https://w3id.org/dnswf/1.1.0/> ;
+    owl:versionInfo "1.1.0" .
 
