@@ -128,7 +128,8 @@ only by the two properties of PROV-O.
 Release steps after the merge: the `v1.1.0` tag and GitHub release, from which Zenodo creates the version DOI.
 `CITATION.cff` gives 1.1.0 and 2026-12-17 as the release date (to be changed if the release is made on another day).
 w3id: `https://w3id.org/dnswf/1.1.0/` redirects to the files at tag `v1.1.0`; `https://w3id.org/dnswf/alignments` and
-`https://w3id.org/dnswf/1.1.0/alignments` need new rules.
+`https://w3id.org/dnswf/1.1.0/alignments` need the rules of perma-id/w3id.org#7569 (until it is merged, they redirect
+to `dnswf.owl`).
 
 ## Changes in 1.0.2
 

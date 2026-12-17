@@ -12,7 +12,8 @@ abstract: >-
   workflow roles, and the assignment of objects to roles in an execution.
   Its terms were first defined in the top-level ontology of the HACID project
   (https://w3id.org/hacid/onto/top-level). It is used by the Climate Change
-  Knowledge Graph for the operations of climate services.
+  Knowledge Graph for the operations of climate services. A separate module
+  aligns it with P-Plan and PROV-O.
 authors:
   - given-names: Miguel
     family-names: Ceriani
