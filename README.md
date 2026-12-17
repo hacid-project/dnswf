@@ -109,7 +109,8 @@ A minor version, which also includes the changes prepared as 1.0.3 (not released
   DnS Workflows no longer declares or uses any PROV term, as VDS 2.4.0 and CliSO 3.1.1. This also removes the clash with
   P-Plan, which declares `prov:wasDerivedFrom` as an object property.
 - **DOI in the header**: `bibo:doi` gives the DOI of all versions, 10.5281/zenodo.24715733, the property that WIDOCO
-  recommends. BIBO defines it as a datatype property, and DnS Workflows declares it so.
+  recommends, declared as an annotation property, as is common practice. BIBO defines it as a datatype property: the
+  checks read it as such.
 - **Typos:** the label and comment of `dnswf:ObjectRoleAssignment` ("assignment"); the comment of `dnswf:hasOutput`
   ("one of the output roles"). The comment of the ontology names the alignment module.
 
