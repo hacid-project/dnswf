@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!-- Lets Protégé (and the OWL API) load DUL from the copy in imports/ rather than from the ODP portal. -->
+<!-- Lets Protégé (and the OWL API) load DUL, P-Plan and PROV-O from the copies in imports/ rather than from the ODP
+     portal, purl.org and the W3C. -->
 <catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:1.0:catalog">
     <uri id="DUL 3.34" name="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl" uri="imports/DUL.owl"/>
+    <uri id="P-Plan 1.3" name="http://purl.org/net/p-plan" uri="imports/p-plan.owl"/>
+    <uri id="PROV-O" name="http://www.w3.org/ns/prov-o" uri="imports/prov-o.ttl"/>
+    <uri id="DnS Workflows" name="https://w3id.org/dnswf" uri="dnswf.owl"/>
 </catalog>

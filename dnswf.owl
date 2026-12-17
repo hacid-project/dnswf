@@ -1,26 +1,27 @@
 <?xml version="1.0"?>
 <rdf:RDF xmlns="https://w3id.org/dnswf/"
      xml:base="https://w3id.org/dnswf"
-     xmlns:prov="http://www.w3.org/ns/prov#"
      xmlns:vann="http://purl.org/vocab/vann/"
      xmlns:owl="http://www.w3.org/2002/07/owl#"
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
-     xmlns:terms="http://purl.org/dc/terms/">
+     xmlns:terms="http://purl.org/dc/terms/"
+     xmlns:bibo="http://purl.org/ontology/bibo/">
     <owl:Ontology rdf:about="https://w3id.org/dnswf">
-        <owl:versionIRI rdf:resource="https://w3id.org/dnswf/1.0.2/"/>
-        <owl:priorVersion rdf:resource="https://w3id.org/dnswf/1.0.1/"/>
+        <owl:versionIRI rdf:resource="https://w3id.org/dnswf/1.1.0/"/>
+        <owl:priorVersion rdf:resource="https://w3id.org/dnswf/1.0.2/"/>
         <owl:imports rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/1.0/"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/1.0/"/>
         <vann:preferredNamespacePrefix>dnswf</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://w3id.org/dnswf/</vann:preferredNamespaceUri>
-        <owl:versionInfo>1.0.2</owl:versionInfo>
+        <bibo:doi>10.5281/zenodo.24715733</bibo:doi>
+        <owl:versionInfo>1.1.0</owl:versionInfo>
         <terms:creator rdf:resource="https://orcid.org/0000-0002-5074-2112"/>
         <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-30</terms:created>
-        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-02</terms:modified>
+        <terms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-17</terms:modified>
         <terms:title xml:lang="en">DnS Workflows</terms:title>
         <rdfs:comment xml:lang="en">A pattern for workflows, their tasks and the flow of information between them, based on DOLCE+DnS Ultralite (DUL) and its Descriptions and Situations (DnS) pattern.
 
@@ -30,7 +31,7 @@ The expected inputs and outputs of a task are roles (dnswf:hasInputRole, dnswf:h
 
 A workflow defines roles of its own (dnswf:WorkflowRole), the inputs and outputs of the workflow as a whole, which connect its tasks so that the output of a task can be the input of another. The actual data are associated with an execution of the workflow (dul:WorkflowExecution) by assigning each of them to a role (dnswf:ObjectRoleAssignment, dnswf:hasAssignedRole, dnswf:hasAssigneeObject). An action produces objects (dnswf:hasOutput). Control structures, such as conditions and loops, are out of scope.
 
-The pattern comes from the top-level ontology of the HACID project (https://w3id.org/hacid/onto/top-level), where its terms were first defined; there, the other terms it uses replicate DUL terms. The module dnswf-pplan-alignment.ttl relates it to P-Plan (http://purl.org/net/p-plan#).</rdfs:comment>
+The pattern comes from the top-level ontology of the HACID project (https://w3id.org/hacid/onto/top-level), where its terms were first defined; there, the other terms it uses replicate DUL terms. The alignment module (https://w3id.org/dnswf/alignments) relates it, and the DUL terms of its pattern, to P-Plan (http://purl.org/net/p-plan).</rdfs:comment>
         <rdfs:label xml:lang="en">DnS Workflows</rdfs:label>
     </owl:Ontology>
     <!-- 
@@ -70,9 +71,21 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
     
 
 
+    <!-- http://purl.org/dc/terms/replaces -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/replaces"/>
+    
+
+
     <!-- http://purl.org/dc/terms/title -->
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+    
+
+
+    <!-- http://purl.org/ontology/bibo/doi -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/ontology/bibo/doi"/>
     
 
 
@@ -88,9 +101,6 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
     
 
 
-    <!-- http://www.w3.org/ns/prov#wasDerivedFrom -->
-
-    <owl:AnnotationProperty rdf:about="http://www.w3.org/ns/prov#wasDerivedFrom"/>
     <!-- 
     ///////////////////////////////////////////////////////////////////////////////////////
     //
@@ -105,7 +115,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:ObjectProperty rdf:about="https://w3id.org/dnswf/hasAssignedRole">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasAssignedRole"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasAssignedRole"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <owl:inverseOf rdf:resource="https://w3id.org/dnswf/isAssignedRoleIn"/>
         <rdfs:domain rdf:resource="https://w3id.org/dnswf/ObjectRoleAssignment"/>
@@ -120,7 +130,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:ObjectProperty rdf:about="https://w3id.org/dnswf/hasAssigneeObject">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasAssigneeObject"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasAssigneeObject"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <owl:inverseOf rdf:resource="https://w3id.org/dnswf/isAssigneeObjectIn"/>
         <rdfs:domain rdf:resource="https://w3id.org/dnswf/ObjectRoleAssignment"/>
@@ -135,7 +145,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:ObjectProperty rdf:about="https://w3id.org/dnswf/hasExpectedType">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasExpectedType"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasExpectedType"/>
         <rdfs:comment xml:lang="en">Constraint not expressible in OWL 2 DL (stated here, not axiomatised): the object of this property is a class (an instance of rdfs:Class, typically an owl:Class used as an individual through OWL 2 punning).</rdfs:comment>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <owl:inverseOf rdf:resource="https://w3id.org/dnswf/isExpectedTypeOf"/>
@@ -150,7 +160,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:ObjectProperty rdf:about="https://w3id.org/dnswf/hasInputRole">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasInputRole"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasInputRole"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <owl:inverseOf rdf:resource="https://w3id.org/dnswf/isInputRoleOf"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
@@ -165,12 +175,12 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:ObjectProperty rdf:about="https://w3id.org/dnswf/hasOutput">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasOutput"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasOutput"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <owl:inverseOf rdf:resource="https://w3id.org/dnswf/isOutputOf"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Action"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Object"/>
-        <rdfs:comment xml:lang="en">Associates an action with a produced object. The object typically fulfills one the output roles of the executed task.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Associates an action with a produced object. The object typically fulfills one of the output roles of the executed task.</rdfs:comment>
         <rdfs:label xml:lang="en">has output</rdfs:label>
     </owl:ObjectProperty>
     
@@ -180,7 +190,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:ObjectProperty rdf:about="https://w3id.org/dnswf/hasOutputRole">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/hasOutputRole"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/hasOutputRole"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <owl:inverseOf rdf:resource="https://w3id.org/dnswf/isOutputRoleOf"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
@@ -195,7 +205,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:ObjectProperty rdf:about="https://w3id.org/dnswf/isAssignedRoleIn">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/isAssignedRoleIn"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/isAssignedRoleIn"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Role"/>
         <rdfs:range rdf:resource="https://w3id.org/dnswf/ObjectRoleAssignment"/>
@@ -209,7 +219,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:ObjectProperty rdf:about="https://w3id.org/dnswf/isAssigneeObjectIn">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/isAssigneeObjectIn"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/isAssigneeObjectIn"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Object"/>
         <rdfs:range rdf:resource="https://w3id.org/dnswf/ObjectRoleAssignment"/>
@@ -223,7 +233,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:ObjectProperty rdf:about="https://w3id.org/dnswf/isExpectedTypeOf">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/isExpectedTypeOf"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/isExpectedTypeOf"/>
         <rdfs:comment xml:lang="en">Constraint not expressible in OWL 2 DL (stated here, not axiomatised): the subject of this property is a class (an instance of rdfs:Class, typically an owl:Class used as an individual through OWL 2 punning).</rdfs:comment>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <rdfs:range rdf:resource="https://w3id.org/dnswf/InformationRole"/>
@@ -237,7 +247,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:ObjectProperty rdf:about="https://w3id.org/dnswf/isInputRoleOf">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/isInputRoleOf"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/isInputRoleOf"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Role"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
@@ -264,7 +274,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:ObjectProperty rdf:about="https://w3id.org/dnswf/isOutputRoleOf">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/isOutputRoleOf"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/isOutputRoleOf"/>
         <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#associatedWith"/>
         <rdfs:domain rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Role"/>
         <rdfs:range rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
@@ -291,7 +301,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:Class rdf:about="https://w3id.org/dnswf/InformationRole">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/InformationRole"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/InformationRole"/>
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Role"/>
         <rdfs:comment xml:lang="en">A role that classifies information.</rdfs:comment>
         <rdfs:label xml:lang="en">Information role</rdfs:label>
@@ -303,7 +313,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:Class rdf:about="https://w3id.org/dnswf/InputInformationRole">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/InputInformationRole"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/InputInformationRole"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/dnswf/InformationRole"/>
         <rdfs:comment xml:lang="en">A role that classifies information and corresponds to a process input in a particular context.</rdfs:comment>
         <rdfs:label xml:lang="en">Input information role</rdfs:label>
@@ -315,10 +325,10 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:Class rdf:about="https://w3id.org/dnswf/ObjectRoleAssignment">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/ObjectRoleAssignment"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/ObjectRoleAssignment"/>
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Situation"/>
-        <rdfs:comment xml:lang="en">The assignement of an object to a role contextualized to a specific situation.</rdfs:comment>
-        <rdfs:label xml:lang="en">Object role assignement</rdfs:label>
+        <rdfs:comment xml:lang="en">The assignment of an object to a role contextualized to a specific situation.</rdfs:comment>
+        <rdfs:label xml:lang="en">Object role assignment</rdfs:label>
     </owl:Class>
     
 
@@ -327,7 +337,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:Class rdf:about="https://w3id.org/dnswf/Operation">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/Operation"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/Operation"/>
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Description"/>
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
         <rdfs:comment xml:lang="en">A task that is not specific to a plan, i.e. it is self described.</rdfs:comment>
@@ -340,7 +350,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:Class rdf:about="https://w3id.org/dnswf/OutputInformationRole">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/OutputInformationRole"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/OutputInformationRole"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/dnswf/InformationRole"/>
         <rdfs:comment xml:lang="en">A role that classifies information and corresponds to a process output in a particular context.</rdfs:comment>
         <rdfs:label xml:lang="en">Output information role</rdfs:label>
@@ -352,7 +362,7 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
 
     <owl:Class rdf:about="https://w3id.org/dnswf/WorkflowRole">
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/dnswf"/>
-        <prov:wasDerivedFrom rdf:resource="https://w3id.org/hacid/onto/top-level/WorkflowRole"/>
+        <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/WorkflowRole"/>
         <rdfs:comment xml:lang="en">Constraints not expressible in OWL 2 DL (stated here, not axiomatised): every workflow role is also a property (an instance of rdf:Property) whose rdfs:domain is WorkflowExecution, so that the assignment of an object to the role in a workflow execution can be stated as the triple (execution, role, object). To use a role in this way, declare its IRI also as an owl:ObjectProperty with rdfs:domain WorkflowExecution (OWL 2 punning).</rdfs:comment>
         <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Role"/>
         <rdfs:comment xml:lang="en">A role of a workflow, also a property with WorkflowExecution as domain, to enable the concise representation of objects assigned to the role.</rdfs:comment>

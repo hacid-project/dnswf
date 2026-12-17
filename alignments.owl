@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+  xmlns:owl="http://www.w3.org/2002/07/owl#"
+  xmlns:dcterms="http://purl.org/dc/terms/"
+  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+  xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+>
+  <owl:Ontology rdf:about="https://w3id.org/dnswf/alignments">
+    <owl:versionIRI rdf:resource="https://w3id.org/dnswf/1.1.0/alignments"/>
+    <owl:versionInfo>1.1.0</owl:versionInfo>
+    <owl:imports rdf:resource="https://w3id.org/dnswf"/>
+    <owl:imports rdf:resource="http://purl.org/net/p-plan"/>
+    <owl:imports rdf:resource="http://www.w3.org/ns/prov-o"/>
+    <dcterms:replaces rdf:resource="https://w3id.org/dnswf/pplan-alignment"/>
+    <rdfs:label xml:lang="en">DnS Workflows alignments</rdfs:label>
+    <dcterms:title xml:lang="en">DnS Workflows alignments: DnS Workflows, DUL and P-Plan</dcterms:title>
+    <dcterms:creator rdf:resource="https://orcid.org/0000-0002-5074-2112"/>
+    <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+    <dcterms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-17</dcterms:created>
+    <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-17</dcterms:modified>
+    <rdfs:comment xml:lang="en">The alignment of DnS Workflows, and of the DUL terms of its pattern, with P-Plan (http://purl.org/net/p-plan), which it imports, with PROV-O, on which P-Plan is built. P-Plan is the narrower pattern: its steps and variables belong to one plan, a variable is only an input or an output, and an output variable belongs to one step. Its terms therefore fall under those of DUL and DnS Workflows, and the module states OWL axioms in that direction (checked with HermiT): a plan is a dul:Workflow, which defines its steps (dul:Task) and its variables (dnswf:WorkflowRole); the input and output variables of a step are its input and output roles; an activity is a dul:Action, which executes its step; an entity is classified by the variable it corresponds to; the order of the steps is that of dul:follows. The terms of DUL and DnS Workflows get no new super-class; dnswf:hasOutput and dnswf:isOutputOf fall under prov:generated and prov:wasGeneratedBy. PROV-O declares two properties (prov:wasRevisionOf, prov:specializationOf) as both annotation and object properties, as the module does for skos:relatedMatch: the checks read them as object properties. Where no axiom holds, the module states a SKOS related match, as an annotation, as is established practice for mappings between ontologies (e.g. SSSOM): an operation and a step are both tasks, and neither is the other; the input and output information roles are not those of a plan; the assignment of an object to a role within an execution has no counterpart in P-Plan's direct link from an entity to its variable. The README of DnS Workflows gives the reasons for each statement, and for those not made.</rdfs:comment>
+  </owl:Ontology>
+
+  <!-- P-Plan under DUL: a plan is a workflow, which defines its steps (tasks); an activity is an action, which
+       executes its step; an entity is classified by its variable; the order of the steps. -->
+  <rdf:Description rdf:about="http://purl.org/net/p-plan#Plan">
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Workflow"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/net/p-plan#Step">
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/net/p-plan#Activity">
+    <rdfs:subClassOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Action"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/net/p-plan#isStepOfPlan">
+    <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isTaskDefinedIn"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/net/p-plan#isVariableOfPlan">
+    <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isRoleDefinedIn"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/net/p-plan#correspondsToStep">
+    <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#executesTask"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/net/p-plan#correspondsToVariable">
+    <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#isClassifiedBy"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/net/p-plan#isPrecededBy">
+    <rdfs:subPropertyOf rdf:resource="http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#follows"/>
+  </rdf:Description>
+
+  <!-- P-Plan under DnS Workflows: a variable is a workflow role, the input and output variables of a step are its input
+       and output roles (and, by the inverses, isInputVarOf and isOutputVarOf fall under isInputRoleOf and
+       isOutputRoleOf). -->
+  <rdf:Description rdf:about="http://purl.org/net/p-plan#Variable">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/dnswf/WorkflowRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/net/p-plan#hasInputVar">
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/dnswf/hasInputRole"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/net/p-plan#hasOutputVar">
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/dnswf/hasOutputRole"/>
+  </rdf:Description>
+
+  <!-- DnS Workflows under PROV-O: the outputs of an action. -->
+  <rdf:Description rdf:about="https://w3id.org/dnswf/hasOutput">
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#generated"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/dnswf/isOutputOf">
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/prov#wasGeneratedBy"/>
+  </rdf:Description>
+
+  <!-- SKOS related matches, where no axiom holds: annotations, as is established practice for mappings between
+       ontologies; SKOS is not imported. -->
+  <rdf:Description rdf:about="https://w3id.org/dnswf/Operation">
+    <skos:relatedMatch rdf:resource="http://purl.org/net/p-plan#Step"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/dnswf/InputInformationRole">
+    <skos:relatedMatch rdf:resource="http://purl.org/net/p-plan#Variable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/dnswf/OutputInformationRole">
+    <skos:relatedMatch rdf:resource="http://purl.org/net/p-plan#Variable"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/dnswf/hasAssignedRole">
+    <skos:relatedMatch rdf:resource="http://purl.org/net/p-plan#correspondsToVariable"/>
+  </rdf:Description>
+
+  <!-- Declarations -->
+  <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#relatedMatch"/>
+</rdf:RDF>

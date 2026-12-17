@@ -12,7 +12,8 @@ abstract: >-
   workflow roles, and the assignment of objects to roles in an execution.
   Its terms were first defined in the top-level ontology of the HACID project
   (https://w3id.org/hacid/onto/top-level). It is used by the Climate Change
-  Knowledge Graph for the operations of climate services.
+  Knowledge Graph for the operations of climate services. A separate module
+  aligns it with P-Plan and PROV-O.
 authors:
   - given-names: Miguel
     family-names: Ceriani
@@ -20,7 +21,7 @@ authors:
       Institute of Cognitive Sciences and Technologies, National Research
       Council of Italy (CNR-ISTC)
     orcid: https://orcid.org/0000-0002-5074-2112
-version: "1.0.2"
+version: "1.1.0"
 doi: 10.5281/zenodo.24715733
 identifiers:
   - type: doi
@@ -40,4 +41,4 @@ keywords:
   - information roles
   - DOLCE+DnS Ultralite
   - Descriptions and Situations
-date-released: '2026-12-02'
+date-released: '2026-12-17'

@@ -1,0 +1,61 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dnswf: <https://w3id.org/dnswf/> .
+@prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix p-plan: <http://purl.org/net/p-plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+p-plan:Activity rdfs:subClassOf dul:Action .
+
+p-plan:Plan rdfs:subClassOf dul:Workflow .
+
+p-plan:correspondsToStep rdfs:subPropertyOf dul:executesTask .
+
+p-plan:hasInputVar rdfs:subPropertyOf dnswf:hasInputRole .
+
+p-plan:hasOutputVar rdfs:subPropertyOf dnswf:hasOutputRole .
+
+p-plan:isPrecededBy rdfs:subPropertyOf dul:follows .
+
+p-plan:isStepOfPlan rdfs:subPropertyOf dul:isTaskDefinedIn .
+
+p-plan:isVariableOfPlan rdfs:subPropertyOf dul:isRoleDefinedIn .
+
+skos:relatedMatch a owl:AnnotationProperty .
+
+dnswf:InputInformationRole skos:relatedMatch p-plan:Variable .
+
+dnswf:Operation skos:relatedMatch p-plan:Step .
+
+dnswf:OutputInformationRole skos:relatedMatch p-plan:Variable .
+
+dnswf:alignments a owl:Ontology ;
+    rdfs:label "DnS Workflows alignments"@en ;
+    dcterms:created "2026-12-17"^^xsd:date ;
+    dcterms:creator <https://orcid.org/0000-0002-5074-2112> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-17"^^xsd:date ;
+    dcterms:replaces dnswf:pplan-alignment ;
+    dcterms:title "DnS Workflows alignments: DnS Workflows, DUL and P-Plan"@en ;
+    rdfs:comment "The alignment of DnS Workflows, and of the DUL terms of its pattern, with P-Plan (http://purl.org/net/p-plan), which it imports, with PROV-O, on which P-Plan is built. P-Plan is the narrower pattern: its steps and variables belong to one plan, a variable is only an input or an output, and an output variable belongs to one step. Its terms therefore fall under those of DUL and DnS Workflows, and the module states OWL axioms in that direction (checked with HermiT): a plan is a dul:Workflow, which defines its steps (dul:Task) and its variables (dnswf:WorkflowRole); the input and output variables of a step are its input and output roles; an activity is a dul:Action, which executes its step; an entity is classified by the variable it corresponds to; the order of the steps is that of dul:follows. The terms of DUL and DnS Workflows get no new super-class; dnswf:hasOutput and dnswf:isOutputOf fall under prov:generated and prov:wasGeneratedBy. PROV-O declares two properties (prov:wasRevisionOf, prov:specializationOf) as both annotation and object properties, as the module does for skos:relatedMatch: the checks read them as object properties. Where no axiom holds, the module states a SKOS related match, as an annotation, as is established practice for mappings between ontologies (e.g. SSSOM): an operation and a step are both tasks, and neither is the other; the input and output information roles are not those of a plan; the assignment of an object to a role within an execution has no counterpart in P-Plan's direct link from an entity to its variable. The README of DnS Workflows gives the reasons for each statement, and for those not made."@en ;
+    owl:imports <http://purl.org/net/p-plan>,
+        <http://www.w3.org/ns/prov-o>,
+        <https://w3id.org/dnswf> ;
+    owl:versionIRI <https://w3id.org/dnswf/1.1.0/alignments> ;
+    owl:versionInfo "1.1.0" .
+
+dnswf:hasAssignedRole skos:relatedMatch p-plan:correspondsToVariable .
+
+dnswf:hasOutput rdfs:subPropertyOf prov:generated .
+
+dnswf:isOutputOf rdfs:subPropertyOf prov:wasGeneratedBy .
+
+p-plan:Step rdfs:subClassOf dul:Task .
+
+p-plan:correspondsToVariable rdfs:subPropertyOf dul:isClassifiedBy .
+
+p-plan:Variable rdfs:subClassOf dnswf:WorkflowRole .
+
