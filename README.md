@@ -49,8 +49,9 @@ without loss: its steps and variables belong to one plan, it links a variable to
 rather than through an assignment within an execution.
 
 P-Plan is therefore the narrower pattern, and its terms fall under those of DUL and DnS Workflows. The alignment module
-(`https://w3id.org/dnswf/alignments`, [`alignments.owl`](alignments.owl)) imports DnS Workflows and P-Plan 1.3 (a copy
-in [`imports/p-plan.owl`](imports/p-plan.owl), identical to the published file) and states:
+(`https://w3id.org/dnswf/alignments`, [`alignments.owl`](alignments.owl)) imports DnS Workflows, P-Plan 1.3 and PROV-O,
+on which P-Plan is built (copies in [`imports/p-plan.owl`](imports/p-plan.owl) and
+[`imports/prov-o.ttl`](imports/prov-o.ttl), identical to the published files), and states:
 
 - **P-Plan under DUL:** `p-plan:Plan` ⊑ `dul:Workflow` (a P-Plan plan is composed of steps and variables and has goals,
   as a DUL workflow defines tasks and roles and has a goal); `p-plan:Step` ⊑ `dul:Task`; `p-plan:Activity` ⊑
@@ -64,9 +65,10 @@ in [`imports/p-plan.owl`](imports/p-plan.owl), identical to the published file) 
   `p-plan:hasInputVar` ⊑ `dnswf:hasInputRole` and `p-plan:hasOutputVar` ⊑ `dnswf:hasOutputRole` (with the inverses,
   `isInputVarOf` and `isOutputVarOf` fall under `isInputRoleOf` and `isOutputRoleOf`).
 - **DnS Workflows under PROV-O:** `dnswf:hasOutput` ⊑ `prov:generated`, `dnswf:isOutputOf` ⊑ `prov:wasGeneratedBy`,
-  as in the alignment module of VDS. PROV-O is not imported: it declares two properties as both annotation and object
-  properties, which takes it out of OWL 2 DL. P-Plan declares `prov:wasGeneratedBy`; the module declares
-  `prov:generated`.
+  as in the alignment module of VDS (the first follows from the second and the inverses in DnS Workflows and PROV-O,
+  and is stated for readers of the module). PROV-O declares two properties (`prov:wasRevisionOf`,
+  `prov:specializationOf`) as both annotation and object properties, as the module does for `skos:relatedMatch`: the
+  checks read them as object properties.
 - **SKOS related matches**, where no axiom holds: `dnswf:Operation` and `p-plan:Step` (both are tasks, and neither is
   the other: an operation is not specific to a plan); `dnswf:InputInformationRole` and `dnswf:OutputInformationRole`
   with `p-plan:Variable` (an information role is not that of a plan, and can be the role of more than one task);
@@ -97,23 +99,30 @@ A minor version, which also includes the changes prepared as 1.0.3 (not released
   `dnswf-pplan-alignment.ttl` (`https://w3id.org/dnswf/pplan-alignment`, which was not served), whose 15 mappings were
   all SKOS mapping relations. It imports P-Plan and states OWL axioms where they hold, P-Plan's terms under those of DUL
   and DnS Workflows, in place of 10 mappings; 4 related matches stay; the close match of `dul:WorkflowExecution` with
-  `p-plan:Bundle` is dropped (see [Relation to P-Plan](#relation-to-p-plan)). `catalog-v001.xml` makes Protégé and the
-  OWL API load P-Plan from [`imports/p-plan.owl`](imports/p-plan.owl).
+  `p-plan:Bundle` is dropped (see [Relation to P-Plan](#relation-to-p-plan)). It also imports PROV-O, on which P-Plan
+  is built, and states `dnswf:hasOutput` ⊑ `prov:generated` and `dnswf:isOutputOf` ⊑ `prov:wasGeneratedBy`.
+  `catalog-v001.xml` makes Protégé and the OWL API load P-Plan and PROV-O from [`imports/p-plan.owl`](imports/p-plan.owl)
+  and [`imports/prov-o.ttl`](imports/prov-o.ttl).
 - **Provenance with `dcterms:replaces`**, in place of `prov:wasDerivedFrom`, which PROV-O defines as an object property
   and DnS Workflows used as an annotation property. Each of the 17 terms taken from the HACID top-level replaces its
   term of the top-level, and the ontology replaces the top-level 1.0 (`https://w3id.org/hacid/onto/top-level/1.0/`).
   DnS Workflows no longer declares or uses any PROV term, as VDS 2.4.0 and CliSO 3.1.1. This also removes the clash with
   P-Plan, which declares `prov:wasDerivedFrom` as an object property.
+- **DOI in the header**: `bibo:doi` gives the DOI of all versions, 10.5281/zenodo.24715733, the property that WIDOCO
+  recommends. BIBO defines it as a datatype property, and DnS Workflows declares it so.
 - **Typos:** the label and comment of `dnswf:ObjectRoleAssignment` ("assignment"); the comment of `dnswf:hasOutput`
   ("one of the output roles"). The comment of the ontology names the alignment module.
 
 No logical axiom of DnS Workflows changes.
 
-Checks (2026-12-17): DnS Workflows alone, and the alignment module with its imports (DnS Workflows, DUL, P-Plan), are
-in the OWL 2 DL profile (ROBOT 1.9.6, OWL API) and consistent and coherent for HermiT, also with the P-Plan description
-above. So is the module merged with SKOS (its OWL DL subset), once `skos:relatedMatch`, then declared both as an
-annotation and an object property, is read as an object property (`notes/ontology-decoupling/check_punning.py` of the
-CCKG manuscript repository).
+Checks (2026-12-17), with the property-punning reading of OWL 2 DL (`notes/ontology-decoupling/check_punning.py` of
+the CCKG manuscript repository: a property declared both as an annotation property and as an object or datatype
+property is read as the latter, and every other violation of the OWL 2 DL profile fails): DnS Workflows alone, with
+`bibo:doi` read as a datatype property; the alignment module, its imports (DnS Workflows, DUL, P-Plan, PROV-O) and
+SKOS (its OWL DL subset), with `skos:relatedMatch`, `prov:wasRevisionOf` and `prov:specializationOf` read as object
+properties, also with the P-Plan description above. All are in the OWL 2 DL profile so read (ROBOT 1.9.6, OWL API) and
+consistent and coherent for HermiT (ROBOT). DnS Workflows alone is in OWL 2 DL as published; the module is outside it
+only by the two properties of PROV-O.
 
 Release steps after the merge: the `v1.1.0` tag and GitHub release, from which Zenodo creates the version DOI.
 `CITATION.cff` gives 1.1.0 and 2026-12-17 as the release date (to be changed if the release is made on another day).
@@ -139,5 +148,5 @@ and `dul:Process` (a false positive, due to similar names: an operation is a tas
 | [`dnswf.owl`](dnswf.owl) | The ontology (RDF/XML, edited with Protégé) |
 | [`dnswf.ttl`](dnswf.ttl) | The same in Turtle, generated by `python3 scripts/turtle.py` (a GitHub action checks that it is up to date) |
 | [`alignments.owl`](alignments.owl), [`alignments.ttl`](alignments.ttl) | The alignment module (since 1.1.0); the Turtle copy is generated in the same way |
-| [`imports/DUL.owl`](imports/DUL.owl), [`imports/p-plan.owl`](imports/p-plan.owl), [`catalog-v001.xml`](catalog-v001.xml) | Copies of DUL 3.34 and P-Plan 1.3, which Protégé loads in place of the online ones |
+| [`imports/DUL.owl`](imports/DUL.owl), [`imports/p-plan.owl`](imports/p-plan.owl), [`imports/prov-o.ttl`](imports/prov-o.ttl), [`catalog-v001.xml`](catalog-v001.xml) | Copies of DUL 3.34, P-Plan 1.3 and PROV-O, which Protégé loads in place of the online ones |
 | [`doc/visual/`](doc/visual/) | Diagrams of the pattern (their labels still use the prefix `top:`) |

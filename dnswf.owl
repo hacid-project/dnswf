@@ -7,7 +7,8 @@
      xmlns:xml="http://www.w3.org/XML/1998/namespace"
      xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
      xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
-     xmlns:terms="http://purl.org/dc/terms/">
+     xmlns:terms="http://purl.org/dc/terms/"
+     xmlns:bibo="http://purl.org/ontology/bibo/">
     <owl:Ontology rdf:about="https://w3id.org/dnswf">
         <owl:versionIRI rdf:resource="https://w3id.org/dnswf/1.1.0/"/>
         <owl:priorVersion rdf:resource="https://w3id.org/dnswf/1.0.2/"/>
@@ -15,6 +16,7 @@
         <terms:replaces rdf:resource="https://w3id.org/hacid/onto/top-level/1.0/"/>
         <vann:preferredNamespacePrefix>dnswf</vann:preferredNamespacePrefix>
         <vann:preferredNamespaceUri>https://w3id.org/dnswf/</vann:preferredNamespaceUri>
+        <bibo:doi>10.5281/zenodo.24715733</bibo:doi>
         <owl:versionInfo>1.1.0</owl:versionInfo>
         <terms:creator rdf:resource="https://orcid.org/0000-0002-5074-2112"/>
         <terms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
@@ -78,6 +80,12 @@ The pattern comes from the top-level ontology of the HACID project (https://w3id
     <!-- http://purl.org/dc/terms/title -->
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/title"/>
+    
+
+
+    <!-- http://purl.org/ontology/bibo/doi -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/ontology/bibo/doi"/>
     
 
 

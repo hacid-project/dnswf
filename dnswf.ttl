@@ -1,3 +1,4 @@
+@prefix bibo: <http://purl.org/ontology/bibo/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dnswf: <https://w3id.org/dnswf/> .
 @prefix dul: <http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#> .
@@ -17,6 +18,8 @@ dcterms:modified a owl:AnnotationProperty .
 dcterms:replaces a owl:AnnotationProperty .
 
 dcterms:title a owl:AnnotationProperty .
+
+bibo:doi a owl:AnnotationProperty .
 
 vann:preferredNamespacePrefix a owl:AnnotationProperty .
 
@@ -187,6 +190,7 @@ dnswf:ObjectRoleAssignment a owl:Class ;
     dcterms:modified "2026-12-17"^^xsd:date ;
     dcterms:replaces <https://w3id.org/hacid/onto/top-level/1.0/> ;
     dcterms:title "DnS Workflows"@en ;
+    bibo:doi "10.5281/zenodo.24715733" ;
     vann:preferredNamespacePrefix "dnswf" ;
     vann:preferredNamespaceUri "https://w3id.org/dnswf/" ;
     rdfs:comment """A pattern for workflows, their tasks and the flow of information between them, based on DOLCE+DnS Ultralite (DUL) and its Descriptions and Situations (DnS) pattern.
